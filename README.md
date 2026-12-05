@@ -1,6 +1,6 @@
 # Query Witness
 
-[![Regression replay](https://github.com/yunuskula/query-witness/actions/workflows/replay.yml/badge.svg)](https://github.com/yunuskula/query-witness/actions/workflows/replay.yml)
+[![Regression replay](https://github.com/yunuskula/query-witness/actions/workflows/replay.yml/badge.svg?branch=main)](https://github.com/yunuskula/query-witness/actions/workflows/replay.yml)
 
 A SQLite query can exit successfully and still return the wrong answer. Query Witness replays five such regressions from the SQLite issue forum. Each fixture runs on a known affected release and on SQLite 3.46.1. You can also check a local SQLite shell before rolling out an engine upgrade.
 
@@ -16,15 +16,17 @@ The first run downloads approximately 11 MB of source archives from sqlite.org, 
 
 ## Observed results
 
-Each row shows one of the two datasets per case. In every example the control query returned the expected result on both engines. The complete report includes both datasets, engine source IDs and observed values. [Recorded replay](evidence/baseline.json) · [Case analysis](docs/cases.md)
+Each row shows one of the two datasets per case. The cells are JSON arrays of result rows. Every control returned the expected values on both engines. CI checks the table against the recorded report and replays the full corpus. [Recorded replay](evidence/baseline.json) · [Case analysis](docs/cases.md) · [Evidence consistency test](tests/test_readme_evidence.py)
 
-| Case | Affected SQLite | Observed on affected release | Expected and observed on 3.46.1 |
-|---|---|---|---|
-| Expression index in an aggregate subquery | 3.41.0 | One qualifying row | Zero qualifying rows |
-| Counting a distinct branch under UNION ALL | 3.43.0 | 3 rows | 4 rows |
-| Sorting JSON objects inside an aggregate | 3.44.2 | Array of strings containing JSON | Array of objects |
-| Window concatenation of an empty string | 3.44.2 | Two NULLs | An empty string followed by NULL |
-| Constant expression index in an outer join | 3.44.2 | No rows | One row containing 0.2 |
+<!-- replay-evidence:start -->
+| Case | Dataset | Affected SQLite | Observed on affected release | Observed on 3.46.1 |
+|---|---|---|---|---|
+| expression-index | single | 3.41.0 | `[1]` | `[0]` |
+| distinct-count | duplicates | 3.43.0 | `[3]` | `[4]` |
+| ordered-json | reordered | 3.44.2 | `[["{\"tag\":\"amber\"}","{\"tag\":\"zinc\"}"]]` | `[[{"tag":"amber"},{"tag":"zinc"}]]` |
+| empty-window | null-and-empty | 3.44.2 | `[null,null]` | `["",null]` |
+| constant-index | positive | 3.44.2 | `[]` | `[0.2]` |
+<!-- replay-evidence:end -->
 
 ## Investigate one case
 

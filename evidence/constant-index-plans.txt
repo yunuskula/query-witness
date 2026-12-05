@@ -1,0 +1,24 @@
+Fixture: constant-index / positive (EXPLAIN QUERY PLAN)
+Reproduce: python -m witness show constant-index positive --plan | sqlite3 :memory:
+
+3.44.2
+QUERY PLAN
+|--MATERIALIZE offers
+|  |--SCAN prices
+|  `--USE TEMP B-TREE FOR DISTINCT
+|--SCAN offers
+|--SCAN catalog VIRTUAL TABLE INDEX 0: LEFT-JOIN
+|--SEARCH prices USING INDEX constant_key (<expr>>?)
+`--RIGHT-JOIN catalog
+   `--SCAN catalog VIRTUAL TABLE INDEX 0:
+
+3.46.1
+QUERY PLAN
+|--MATERIALIZE offers
+|  |--SCAN prices
+|  `--USE TEMP B-TREE FOR DISTINCT
+|--SCAN offers
+|--SCAN catalog VIRTUAL TABLE INDEX 0: LEFT-JOIN
+|--SCAN prices
+`--RIGHT-JOIN catalog
+   `--SCAN catalog VIRTUAL TABLE INDEX 0:
