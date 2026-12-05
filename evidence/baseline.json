@@ -1,0 +1,516 @@
+{
+  "schema_version": 1,
+  "mode": "historical",
+  "engines": {
+    "3.41.0": {
+      "version": "3.41.0",
+      "source_id": "2023-02-21 18:09:37 05941c2a04037fc3ed2ffae11f5d2260706f89431f463518740f72ada350866d"
+    },
+    "3.46.1": {
+      "version": "3.46.1",
+      "source_id": "2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69a1e33"
+    },
+    "3.43.0": {
+      "version": "3.43.0",
+      "source_id": "2023-08-24 12:36:59 0f80b798b3f4b81a7bb4233c58294edd0f1156f36b6ecf5ab8e83631d468778c"
+    },
+    "3.44.2": {
+      "version": "3.44.2",
+      "source_id": "2023-11-24 11:41:44 ebead0e7230cd33bcec9f95d2183069565b9e709bf745c9b5db65cc0cbf92c0f"
+    }
+  },
+  "runs": [
+    {
+      "engine": "3.41.0",
+      "case": "expression-index",
+      "sample": "single",
+      "outcome": "reproduced",
+      "expected": [
+        0
+      ],
+      "control": [
+        0
+      ],
+      "observed": [
+        1
+      ],
+      "required": [
+        1
+      ]
+    },
+    {
+      "engine": "3.41.0",
+      "case": "expression-index",
+      "sample": "multiple",
+      "outcome": "reproduced",
+      "expected": [
+        0
+      ],
+      "control": [
+        0
+      ],
+      "observed": [
+        2
+      ],
+      "required": [
+        2
+      ]
+    },
+    {
+      "engine": "3.46.1",
+      "case": "expression-index",
+      "sample": "single",
+      "outcome": "matched",
+      "expected": [
+        0
+      ],
+      "control": [
+        0
+      ],
+      "observed": [
+        0
+      ],
+      "required": [
+        0
+      ]
+    },
+    {
+      "engine": "3.46.1",
+      "case": "expression-index",
+      "sample": "multiple",
+      "outcome": "matched",
+      "expected": [
+        0
+      ],
+      "control": [
+        0
+      ],
+      "observed": [
+        0
+      ],
+      "required": [
+        0
+      ]
+    },
+    {
+      "engine": "3.43.0",
+      "case": "distinct-count",
+      "sample": "duplicates",
+      "outcome": "reproduced",
+      "expected": [
+        4
+      ],
+      "control": [
+        4
+      ],
+      "observed": [
+        3
+      ],
+      "required": [
+        3
+      ]
+    },
+    {
+      "engine": "3.43.0",
+      "case": "distinct-count",
+      "sample": "empty-right",
+      "outcome": "reproduced",
+      "expected": [
+        3
+      ],
+      "control": [
+        3
+      ],
+      "observed": [
+        1
+      ],
+      "required": [
+        1
+      ]
+    },
+    {
+      "engine": "3.46.1",
+      "case": "distinct-count",
+      "sample": "duplicates",
+      "outcome": "matched",
+      "expected": [
+        4
+      ],
+      "control": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "required": [
+        4
+      ]
+    },
+    {
+      "engine": "3.46.1",
+      "case": "distinct-count",
+      "sample": "empty-right",
+      "outcome": "matched",
+      "expected": [
+        3
+      ],
+      "control": [
+        3
+      ],
+      "observed": [
+        3
+      ],
+      "required": [
+        3
+      ]
+    },
+    {
+      "engine": "3.44.2",
+      "case": "ordered-json",
+      "sample": "reordered",
+      "outcome": "reproduced",
+      "expected": [
+        [
+          {
+            "tag": "amber"
+          },
+          {
+            "tag": "zinc"
+          }
+        ]
+      ],
+      "control": [
+        [
+          {
+            "tag": "amber"
+          },
+          {
+            "tag": "zinc"
+          }
+        ]
+      ],
+      "observed": [
+        [
+          "{\"tag\":\"amber\"}",
+          "{\"tag\":\"zinc\"}"
+        ]
+      ],
+      "required": [
+        [
+          "{\"tag\":\"amber\"}",
+          "{\"tag\":\"zinc\"}"
+        ]
+      ]
+    },
+    {
+      "engine": "3.44.2",
+      "case": "ordered-json",
+      "sample": "quotes",
+      "outcome": "reproduced",
+      "expected": [
+        [
+          {
+            "tag": "a\"b"
+          },
+          {
+            "tag": "a\"b"
+          },
+          {
+            "tag": "it's blue"
+          }
+        ]
+      ],
+      "control": [
+        [
+          {
+            "tag": "a\"b"
+          },
+          {
+            "tag": "a\"b"
+          },
+          {
+            "tag": "it's blue"
+          }
+        ]
+      ],
+      "observed": [
+        [
+          "{\"tag\":\"a\\\"b\"}",
+          "{\"tag\":\"a\\\"b\"}",
+          "{\"tag\":\"it's blue\"}"
+        ]
+      ],
+      "required": [
+        [
+          "{\"tag\":\"a\\\"b\"}",
+          "{\"tag\":\"a\\\"b\"}",
+          "{\"tag\":\"it's blue\"}"
+        ]
+      ]
+    },
+    {
+      "engine": "3.46.1",
+      "case": "ordered-json",
+      "sample": "reordered",
+      "outcome": "matched",
+      "expected": [
+        [
+          {
+            "tag": "amber"
+          },
+          {
+            "tag": "zinc"
+          }
+        ]
+      ],
+      "control": [
+        [
+          {
+            "tag": "amber"
+          },
+          {
+            "tag": "zinc"
+          }
+        ]
+      ],
+      "observed": [
+        [
+          {
+            "tag": "amber"
+          },
+          {
+            "tag": "zinc"
+          }
+        ]
+      ],
+      "required": [
+        [
+          {
+            "tag": "amber"
+          },
+          {
+            "tag": "zinc"
+          }
+        ]
+      ]
+    },
+    {
+      "engine": "3.46.1",
+      "case": "ordered-json",
+      "sample": "quotes",
+      "outcome": "matched",
+      "expected": [
+        [
+          {
+            "tag": "a\"b"
+          },
+          {
+            "tag": "a\"b"
+          },
+          {
+            "tag": "it's blue"
+          }
+        ]
+      ],
+      "control": [
+        [
+          {
+            "tag": "a\"b"
+          },
+          {
+            "tag": "a\"b"
+          },
+          {
+            "tag": "it's blue"
+          }
+        ]
+      ],
+      "observed": [
+        [
+          {
+            "tag": "a\"b"
+          },
+          {
+            "tag": "a\"b"
+          },
+          {
+            "tag": "it's blue"
+          }
+        ]
+      ],
+      "required": [
+        [
+          {
+            "tag": "a\"b"
+          },
+          {
+            "tag": "a\"b"
+          },
+          {
+            "tag": "it's blue"
+          }
+        ]
+      ]
+    },
+    {
+      "engine": "3.44.2",
+      "case": "empty-window",
+      "sample": "null-and-empty",
+      "outcome": "reproduced",
+      "expected": [
+        "",
+        null
+      ],
+      "control": [
+        "",
+        null
+      ],
+      "observed": [
+        null,
+        null
+      ],
+      "required": [
+        null,
+        null
+      ]
+    },
+    {
+      "engine": "3.44.2",
+      "case": "empty-window",
+      "sample": "mixed",
+      "outcome": "reproduced",
+      "expected": [
+        "",
+        null,
+        "ink"
+      ],
+      "control": [
+        "",
+        null,
+        "ink"
+      ],
+      "observed": [
+        null,
+        null,
+        "ink"
+      ],
+      "required": [
+        null,
+        null,
+        "ink"
+      ]
+    },
+    {
+      "engine": "3.46.1",
+      "case": "empty-window",
+      "sample": "null-and-empty",
+      "outcome": "matched",
+      "expected": [
+        "",
+        null
+      ],
+      "control": [
+        "",
+        null
+      ],
+      "observed": [
+        "",
+        null
+      ],
+      "required": [
+        "",
+        null
+      ]
+    },
+    {
+      "engine": "3.46.1",
+      "case": "empty-window",
+      "sample": "mixed",
+      "outcome": "matched",
+      "expected": [
+        "",
+        null,
+        "ink"
+      ],
+      "control": [
+        "",
+        null,
+        "ink"
+      ],
+      "observed": [
+        "",
+        null,
+        "ink"
+      ],
+      "required": [
+        "",
+        null,
+        "ink"
+      ]
+    },
+    {
+      "engine": "3.44.2",
+      "case": "constant-index",
+      "sample": "positive",
+      "outcome": "reproduced",
+      "expected": [
+        0.2
+      ],
+      "control": [
+        0.2
+      ],
+      "observed": [],
+      "required": []
+    },
+    {
+      "engine": "3.44.2",
+      "case": "constant-index",
+      "sample": "negative",
+      "outcome": "reproduced",
+      "expected": [
+        -1.5
+      ],
+      "control": [
+        -1.5
+      ],
+      "observed": [],
+      "required": []
+    },
+    {
+      "engine": "3.46.1",
+      "case": "constant-index",
+      "sample": "positive",
+      "outcome": "matched",
+      "expected": [
+        0.2
+      ],
+      "control": [
+        0.2
+      ],
+      "observed": [
+        0.2
+      ],
+      "required": [
+        0.2
+      ]
+    },
+    {
+      "engine": "3.46.1",
+      "case": "constant-index",
+      "sample": "negative",
+      "outcome": "matched",
+      "expected": [
+        -1.5
+      ],
+      "control": [
+        -1.5
+      ],
+      "observed": [
+        -1.5
+      ],
+      "required": [
+        -1.5
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "3.41.0": {
+    "url": "https://www.sqlite.org/2023/sqlite-amalgamation-3410000.zip",
+    "sha256": "146ce189b67fdbefbf2d72cdc81e198d07ff643614cc9102e9bf063255e8e7e1",
+    "source_id": "05941c2a04037fc3ed2ffae11f5d2260706f89431f463518740f72ada350866d"
+  },
+  "3.43.0": {
+    "url": "https://www.sqlite.org/2023/sqlite-amalgamation-3430000.zip",
+    "sha256": "bb5849ae4d7129c09d20596379a0b3f7b1ac59cf9998eba5ef283ea9b6c000a5",
+    "source_id": "0f80b798b3f4b81a7bb4233c58294edd0f1156f36b6ecf5ab8e83631d468778c"
+  },
+  "3.44.2": {
+    "url": "https://www.sqlite.org/2023/sqlite-amalgamation-3440200.zip",
+    "sha256": "833be89b53b3be8b40a2e3d5fedb635080e3edb204957244f3d6987c2bb2345f",
+    "source_id": "ebead0e7230cd33bcec9f95d2183069565b9e709bf745c9b5db65cc0cbf92c0f"
+  },
+  "3.46.1": {
+    "url": "https://www.sqlite.org/2024/sqlite-amalgamation-3460100.zip",
+    "sha256": "77823cb110929c2bcb0f5d48e4833b5c59a8a6e40cdea3936b99e199dbbe5784",
+    "source_id": "c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69a1e33"
+  }
+}

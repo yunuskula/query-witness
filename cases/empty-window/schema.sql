@@ -1,0 +1,1 @@
+CREATE TABLE notes(bucket INTEGER PRIMARY KEY, note TEXT);
