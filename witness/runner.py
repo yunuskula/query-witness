@@ -26,9 +26,14 @@ def identify(binary, pinned=None):
     values = query(binary, "SELECT json_array(sqlite_version(), sqlite_source_id()) AS value;")
     if len(values) != 1 or not isinstance(values[0], str):
         raise ValueError("The shell did not return its SQLite identity")
-    version, source = json.loads(values[0])
-    if not isinstance(version, str) or not isinstance(source, str) or not source.strip():
+    identity = json.loads(values[0])
+    if (
+        not isinstance(identity, list)
+        or len(identity) != 2
+        or not all(isinstance(field, str) and field.strip() for field in identity)
+    ):
         raise ValueError("Invalid SQLite version or source ID")
+    version, source = identity
     if pinned and (version != pinned or source.split()[-1] != LOCK[pinned]["source_id"]):
         raise ValueError(f"Expected locked SQLite {pinned}, found {version} ({source})")
     return {"version": version, "source_id": source}

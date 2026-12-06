@@ -68,6 +68,13 @@ class CaseTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Expected locked SQLite"):
             identify("shell", "3.41.0")
 
+    def test_identify_rejects_protocol_values_outside_the_identity_array(self):
+        for value in (None, 3, "ab", {"version": "3.46.1", "source": "id"}, ["", "id"]):
+            with self.subTest(value=value):
+                with patch("witness.runner.query", return_value=[json.dumps(value)]):
+                    with self.assertRaisesRegex(ValueError, "Invalid SQLite version or source ID"):
+                        identify("shell")
+
 
 class StorageTests(unittest.TestCase):
     def test_offline_missing_archive(self):
