@@ -34,6 +34,15 @@ def identify(binary, pinned=None):
     return {"version": version, "source_id": source}
 
 
+def decode_aggregate(value):
+    if isinstance(value, str):
+        try:
+            return json.loads(value)
+        except json.JSONDecodeError:
+            pass  # Preserve malformed aggregate text in the mismatch report.
+    return value
+
+
 def evaluate(case, sample, binary, historical=False):
     dataset = case.datasets[sample]
     expected = case.oracle(dataset)
@@ -43,7 +52,7 @@ def evaluate(case, sample, binary, historical=False):
 
     def execute(statement):
         rows = query(binary, case.script(sample, statement))
-        return [json.loads(value) for value in rows] if case.json_result else rows
+        return [decode_aggregate(value) for value in rows] if case.json_result else rows
 
     control = execute("control")
     observed = execute("query")

@@ -38,6 +38,19 @@ class CaseTests(unittest.TestCase):
     def test_regression_is_a_failure_in_candidate_mode(self, _mock):
         self.assertEqual(evaluate(self.case, "duplicates", "shell")["outcome"], "unexpected-result")
 
+    def test_invalid_json_aggregate_is_reported_as_a_wrong_answer(self):
+        case = CASES["ordered-json"]
+        sample = "reordered"
+        correct = [json.dumps(case.oracle(case.datasets[sample])[0])]
+        for value in (None, 0, "invalid JSON"):
+            with self.subTest(value=value):
+                with patch("witness.runner.query", side_effect=[correct, [value]]):
+                    row = evaluate(case, sample, "shell")
+                self.assertEqual((row["outcome"], row["observed"]), ("unexpected-result", [value]))
+                with patch("witness.runner.query", side_effect=[[value], correct]):
+                    row = evaluate(case, sample, "shell")
+                self.assertEqual((row["outcome"], row["control"]), ("control-mismatch", [value]))
+
     @patch("witness.runner.subprocess.run")
     def test_sql_errors_cannot_impersonate_a_missing_row(self, invoke):
         invoke.return_value = subprocess.CompletedProcess([], 1, "", "SQL error")

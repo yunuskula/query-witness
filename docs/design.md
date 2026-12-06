@@ -18,4 +18,6 @@ A query plan can change across releases while preserving all result values. The 
 
 ## Interpret the evidence
 
+For the ordered JSON aggregate, SQL NULL, numeric scalars and malformed JSON text are observable query results. The report retains them when classifying a control or subject mismatch. Malformed outer shell output still fails the run. OpenAI Codex implemented and tested this distinction during the technical audit.
+
 A passing candidate has returned the expected answers for these ten datasets. The suite covers specific SQL semantics and planner paths. It does not characterize performance, general SQLite correctness, or the quality of an AI debugging model. The pinned reference postdates all five reported fixes. The original issues and SQLite changes remain credited to their upstream authors.
